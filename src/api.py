@@ -4,7 +4,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from jose import JWTError, jwt
-from langfuse.langchain import CallbackHandler
+try:
+    from langfuse.langchain import CallbackHandler
+except ImportError:
+    from langfuse.callback import CallbackHandler
 from src.agent import app as agent_app
 import src.auth as auth
 
